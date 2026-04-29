@@ -1,8 +1,8 @@
-const express = require('express');
-const groupController = require('../controllers/groupController');
-const authMiddleware = require('../middleware/authMiddleware');
+import express, { Router } from 'express';
+import groupController from '../controllers/groupController';
+import authMiddleware from '../middleware/authMiddleware';
 
-const router = express.Router();
+const router: Router = express.Router();
 
 router.post('/', authMiddleware, groupController.createGroup);
 router.get('/', authMiddleware, groupController.getGroups);
@@ -12,4 +12,4 @@ router.delete('/:id', authMiddleware, groupController.deleteGroup);
 router.post('/add-user', authMiddleware, groupController.addUserToGroup);
 router.post('/remove-user', authMiddleware, groupController.removeUserFromGroup);
 
-module.exports = router;
+export default router;
